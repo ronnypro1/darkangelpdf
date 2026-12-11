@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "darkangelpdf"
+dynamic = ["version"]
+description = "Lector, editor y creador de PDF con diseño neón para Linux y Windows"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["PySide6-Essentials", "pypdf", "pypdfium2", "Pillow"]
+
+[project.gui-scripts]
+darkangelpdf = "darkangelpdf.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "darkangelpdf.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["darkangelpdf*"]
+
+[tool.setuptools.package-data]
+darkangelpdf = ["assets/*.svg"]
