@@ -4,13 +4,20 @@ PySide6 no incluye QtPdf, así que se dibuja con PDFium (pypdfium2). Solo se
 renderizan las páginas cercanas a la zona visible.
 """
 import pypdfium2 as pdfium
-from PIL import ImageOps
+from PIL import Image, ImageOps
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import QLabel, QScrollArea, QVBoxLayout, QWidget
 
 MARGIN = 24
 MAX_WIDTH = 1100
+
+
+def _darken(image):
+    """Invierte la luminosidad y gira el tono 180° para no dejar la página en negativo."""
+    hue, sat, val = ImageOps.invert(image).convert("HSV").split()
+    hue = hue.point(lambda x: (x + 128) % 256)
+    return Image.merge("HSV", (hue, sat, val)).convert("RGB")
 
 
 class PdfView(QScrollArea):
@@ -100,7 +107,7 @@ class PdfView(QScrollArea):
         scale = label.width() / self._sizes[index][0]
         image = page.render(scale=scale).to_pil().convert("RGB")
         if self.dark:
-            image = ImageOps.invert(image)
+            image = _darken(image)
         qimage = QImage(image.tobytes(), image.width, image.height, 3 * image.width,
                         QImage.Format.Format_RGB888).copy()
         label.setPixmap(QPixmap.fromImage(qimage))
