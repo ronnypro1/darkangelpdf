@@ -44,3 +44,8 @@ packaging/           empaquetado (pendiente)
 ## Licencia
 
 GPL-3.0. Ver [LICENSE](LICENSE).
+
+## Contribuciones
+
+Este proyecto no acepta pull requests ni código de terceros.
+Los reportes de errores y las ideas son bienvenidos en Issues.
